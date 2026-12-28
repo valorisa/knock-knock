@@ -66,6 +66,36 @@ Rendez-vous sur https://knock-knock.net, ou installez-le sur votre propre serveu
 - Tient à jour des classements et des statistiques (principaux pays, utilisateurs, mots de passe, FAI).
 - Fonctionne bien sur ordinateur et sur mobile, avec un carrousel que l'on fait glisser.
 
+## Comment fonctionne le site public
+
+Le site [knock-knock.net](https://knock-knock.net) est une instance publique de Knock-Knock : un tableau de bord qui affiche en direct ce que reçoivent des serveurs honeypot volontairement exposés sur Internet.
+
+### Principe
+
+Des serveurs laissés sans protection écoutent sur les ports de plusieurs protocoles (SSH, Telnet, FTP, RDP, SMB, SIP, HTTP, SMTP). Des bots automatiques les trouvent et tentent de s'y connecter avec des noms d'utilisateur et des mots de passe courants. Ils n'entrent jamais : le honeypot simule un service, enregistre la tentative, puis la refuse. Chaque tentative enregistrée s'appelle un « knock ».
+
+### Plusieurs serveurs, un seul tableau de bord
+
+Le site public ne repose pas sur une seule machine. Plusieurs serveurs honeypot, placés dans différentes villes du monde, transmettent leurs knocks à un tableau de bord central qui les agrège. Chaque knock du flux indique le serveur qui l'a reçu (« reported by »), et le panneau Statistiques montre la part de chaque serveur source. Une installation personnelle, comme celle décrite dans [docs/TERMUX_fr.md](docs/TERMUX_fr.md), fonctionne avec un seul serveur, mais peut aussi transmettre ses knocks à un tableau de bord agrégateur.
+
+### Rôle de chaque panneau
+
+- **Flux en direct :** chaque knock au moment où il arrive, avec le lieu, le protocole, l'identifiant et le mot de passe essayés, le FAI, l'IP et le serveur qui l'a reçu.
+- **Globe :** localise le dernier knock sur un globe 3D que l'on fait tourner à la souris, avec plusieurs styles de rendu.
+- **Localisation :** classement des pays d'où viennent le plus de knocks.
+- **Utilisateur :** classement des noms d'utilisateur les plus essayés.
+- **Mot de passe :** classement des mots de passe les plus essayés.
+- **FAI :** classement des fournisseurs d'accès et hébergeurs d'où partent les attaques.
+- **IP :** classement des adresses IP les plus actives.
+- **Dernier knock :** le rang et le nombre d'occurrences du pays, de l'utilisateur, du mot de passe, du FAI et de l'IP du dernier knock reçu.
+- **Statistiques :** la répartition des knocks par protocole et par serveur source.
+- **Anecdotes :** une explication de la raison pour laquelle un identifiant ou un mot de passe a pu être choisi par les bots.
+- **Blagues :** quelques blagues « toc toc ».
+
+### Pour aller plus loin
+
+Le site propose aussi des listes de blocage des IP d'attaquants, utilisables avec CSF, CrowdSec et d'autres outils, ainsi qu'une API pour vérifier si l'une de vos machines apparaît comme source d'attaques. Les chiffres affichés par le site évoluent en permanence : consultez directement [knock-knock.net](https://knock-knock.net) pour les valeurs actuelles.
+
 ## Installation
 
 Knock-Knock propose trois méthodes d'installation, Docker étant la plus simple. Les instructions complètes se trouvent dans [INSTALL.md](INSTALL.md).
