@@ -56,3 +56,14 @@ SSH_PORT=2222 ENABLED_PROTOCOLS="SSH:2222,HTTP:8080,MQTT:1883,NRED:1880" python 
 ## 7. Dépôt
 `origin` pointe vers le projet d'origine (push refusé, 403). Pousser vers
 le fork : `git push fork master`.
+
+## 8. Redémarrage rapide (nouvelle session)
+```bash
+cd ~/Projets/knock-knock
+git switch local/termux
+source .venv/bin/activate
+redis-cli ping || redis-server --daemonize yes
+SSH_PORT=2222 ENABLED_PROTOCOLS="SSH:2222,HTTP:8080,MQTT:1883,NRED:1880" python monitor.py
+```
+Un seul monitor doit tourner à la fois. Pour le documenter sur `master`,
+committer d'abord sur `master`, puis `git push fork master`.
