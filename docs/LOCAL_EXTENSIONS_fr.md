@@ -203,7 +203,7 @@ Modifiables : `honeypot_script`, `badge`, `badge_color`, `ui_order`,
 
 ## Validation au démarrage
 
-Erreurs fréquentes : ID hors 1000-9999, nom ou ID en double, noms de
+Erreurs fréquentes : ID hors de la plage 1000 à 9999, nom ou ID en double, noms de
 table/colonne dangereux, script honeypot introuvable, clé ou format
 d'affichage non supporté, `max_len` invalide, `default_display_format`
 inexistant, sanitizer inconnu.
